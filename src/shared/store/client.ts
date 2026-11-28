@@ -27,7 +27,7 @@ export const useClientStore = create<ClientStore & ClientStoreAction>()(
   persist(
     (set) => ({
       clients: clients,
-      selectedClientId: null,
+      selectedClientId: clients[0].id,
 
       setSelectedClientId: (userId) => set({ selectedClientId: userId }),
       markVisit: (userId) =>
