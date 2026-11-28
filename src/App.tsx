@@ -8,9 +8,10 @@ import { UserCard } from "./shared/components/users/UserCard";
 
 function App() {
   const clients = useClientStore((store) => store.clients);
+  const selectedClientId = useClientStore((store) => store.selectedClientId);
+  const setSelectedClientId = useClientStore((store) => store.setSelectedClientId);
 
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedClientId, setSelectedClientId] = useState<number | null>(null)
 
   const filteredClients = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -46,7 +47,7 @@ function App() {
                   key={client.id}
                   user={client}
                   className={selectedClient?.id === client.id ?  "border-primary bg-primary/10" : ""}
-                  onClick={() => setSelectedClientId((prev) => (prev === client.id ? null : client.id))}
+                  onClick={() => setSelectedClientId(selectedClientId === client.id ? null : client.id)}
                 />
               ))
             ) : (
