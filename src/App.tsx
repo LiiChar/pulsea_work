@@ -1,7 +1,5 @@
 import { useMemo, useState } from "react";
 
-import type { User } from "./shared/types/user";
-
 import { UserItem } from "./shared/components/users/UserItem";
 import { useClientStore } from "./shared/store/client";
 import { UserCard } from "./shared/components/users/UserCard";
